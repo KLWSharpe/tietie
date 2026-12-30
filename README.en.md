@@ -8,7 +8,7 @@ It remembers the text, images and files you copy. Press a shortcut to open your 
 
 <p align="center"><b><a href="#install">Install for free (Mac / Windows)</a></b>　|　<a href="https://github.com/KLWSharpe/tietie/releases/latest">Downloads</a>　|　<a href="README.md">中文</a></p>
 
-<p align="center"><img src="docs/demo-en.gif" width="760" alt="Demo: press Shift-Command-V to open the history, press 3 to paste the third item, type Wi to find a screenshot that contains a Wi-Fi password"></p>
+<p align="center"><img src="docs/demo-en.gif" width="760" alt="Demo: press Shift-Command-V to open the history, press 3 to paste the third item, type a keyword to find a screenshot containing text"></p>
 
 <p align="center">Made by <a href="https://kueilan.com">KueiLan (奎嵐)</a>, who teaches hands-on AI for everyday work　|　Instagram <a href="https://www.instagram.com/kueilanverse">@kueilanverse</a>　|　Threads <a href="https://www.threads.com/@kueilanverse">@kueilanverse</a></p>
 
@@ -37,7 +37,7 @@ Feedback and ideas are very welcome, and I'll keep updating it. Open an [issue](
 
 ### Mac
 
-macOS 13 or later, Apple silicon or Intel. Open Terminal (press ⌘ + Space, type `Terminal`, press Enter), paste this line and press Enter:
+macOS 13 or later, Apple silicon or Intel. Stop if a security warning appears; on a managed device ask IT first. Read [install.sh](install.sh) before running it. Open Terminal (press ⌘ + Space, type `Terminal`, press Enter), paste this line and press Enter:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/KLWSharpe/tietie/main/install.sh | bash
@@ -45,11 +45,11 @@ curl -fsSL https://raw.githubusercontent.com/KLWSharpe/tietie/main/install.sh | 
 
 It downloads the latest version into your Applications folder and opens it. No password needed. You can read exactly what it does in [install.sh](install.sh).
 
-Prefer to download it yourself? Get `Tietie.zip` from the [downloads page](https://github.com/KLWSharpe/tietie/releases/latest), unzip it and drag Tietie into Applications. Tietie isn't notarized by Apple (that costs $99 a year), so the first time macOS will block it. Go to System Settings → Privacy & Security, scroll down to Security and click "Open Anyway". You only do this once.
+Prefer to download it yourself? Get `Tietie.zip` from the [downloads page](https://github.com/KLWSharpe/tietie/releases/latest), unzip it and drag Tietie into Applications. If macOS warns that it cannot verify the app or detects a security issue, stop and contact the developer. Do not bypass protections or assume the warning is harmless. See [Apple’s safety guidance](https://support.apple.com/en-us/102445).
 
 ### Windows
 
-Windows 10 or 11. Press the Windows key, type `PowerShell`, press Enter, paste this line and press Enter:
+The current Windows download targets x64. Windows 10 on Arm cannot run this build; Windows 11 on Arm has not been tested. Check Settings → System → About → System type. If you only need recent clipboard items, try Win+V first. Stop if Windows or antivirus displays a security warning; never disable protection or restore quarantined files. Read [install.ps1](install.ps1) before running it. Press the Windows key, type `PowerShell`, press Enter:
 
 ```powershell
 irm https://raw.githubusercontent.com/KLWSharpe/tietie/main/install.ps1 | iex
@@ -97,7 +97,7 @@ After each update, turn this permission on again: choose Turn On Auto-Paste from
 
 - Your history is stored on your own computer: `~/Library/Application Support/Tietie/` on Mac, `%APPDATA%\Tietie\` on Windows, readable only by your user account.
 - Tietie only connects to GitHub to check for new versions. It doesn't collect any data.
-- History isn't encrypted separately. If you share your computer, consider turning off "Keep logins copied from password managers" in settings.
+- History is not separately encrypted. Keep password-manager recording disabled even on a personal computer. Do not store passwords, verification codes or keys in clipboard history; the exclusion does not cover all sensitive content copied from other apps. For public GitHub Issues, reproduce with dummy data and redact clipboard contents, credentials and private paths from screenshots.
 - By default it keeps up to 1,000 items and up to 2 GB of images, deleting the oldest when it's over. Pinned items are never deleted. You can change both in settings.
 
 ## Uninstall

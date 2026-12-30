@@ -7,13 +7,13 @@
 
 <p align="center"><b><a href="#安裝">免費安裝（Mac／Windows）</a></b>　｜　<a href="https://github.com/KLWSharpe/tietie/releases/latest">下載頁</a>　｜　<a href="README.en.md">English</a></p>
 
-<p align="center"><img src="docs/demo.gif" width="760" alt="示範：按 ⇧⌘V 叫出清單，按數字 3 貼上第 3 筆，打 Wi 就找到一張寫著 Wi-Fi 密碼的截圖"></p>
+<p align="center"><img src="docs/demo.gif" width="760" alt="示範：按 ⇧⌘V 叫出清單，按數字 3 貼上第 3 筆，輸入關鍵字就能找到有文字的截圖"></p>
 
 <p align="center">作者：<a href="https://kueilan.com">奎嵐 KueiLan</a>，AI 實戰教學　｜　IG <a href="https://www.instagram.com/kueilanverse">@kueilanverse</a>　｜　Threads <a href="https://www.threads.com/@kueilanverse">@kueilanverse</a></p>
 
 我用了好幾年的 Clipy。後來它在新版 macOS 上打不開了，我就自己寫了一個更強的，免費分享給大家。
 
-歡迎給回饋與建議，之後會幫大家更新。有想法或安裝卡住，可以私訊 IG／Threads [@kueilanverse](https://www.instagram.com/kueilanverse)、寄信到 klwsharpe@gmail.com，或到 [Issues](https://github.com/KLWSharpe/tietie/issues) 留言。
+歡迎給回饋與建議，之後會幫大家更新。有想法或安裝卡住，可以私訊 IG／Threads [@kueilanverse](https://www.instagram.com/kueilanverse)、寄信到 klwsharpe@gmail.com，或到 [Issues](https://github.com/KLWSharpe/tietie/issues) 留言。Issues 是公開的，請用假資料重現問題，先遮掉截圖中的剪貼簿內容、帳號、密碼、驗證碼、金鑰與私人路徑。
 
 **覺得好用，請幫我按這一頁右上角的 ☆ Star。** 星星多了，貼貼才能被更多 Mac 軟體推薦清單收錄，讓更多人找到它。按 Star 要先登入 GitHub，註冊免費。
 
@@ -38,7 +38,7 @@
 
 ### Mac
 
-需要 macOS 13 以上，Apple 晶片和 Intel 都可以。打開「終端機」（按 ⌘ + 空白鍵，打「終端機」，按 Enter），貼上這一行，按 Enter：
+需要 macOS 13 以上，Apple 晶片和 Intel 都可以。若看到系統或防毒軟體的安全警告，請先停下，不要執行、還原隔離、加入允許清單或關閉防護。工作電腦受管理時先詢問 IT。 先閱讀 [安裝程式](install.sh)。打開「終端機」（按 ⌘ + 空白鍵，打「終端機」，按 Enter），貼上這一行，按 Enter：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/KLWSharpe/tietie/main/install.sh | bash
@@ -48,7 +48,9 @@ curl -fsSL https://raw.githubusercontent.com/KLWSharpe/tietie/main/install.sh | 
 
 ### Windows
 
-Windows 10 和 11 都可以。按 Windows 鍵，打 `PowerShell`，按 Enter，貼上這一行，按 Enter：
+目前 Windows 下載包針對 x64 建置。Windows 10 ARM 無法執行此版本；Windows 11 ARM 尚未實測。先到「設定 → 系統 → 關於」看「系統類型」。如果只需要找剛複製的內容，可以先試 Windows 內建的 Win＋V。
+
+若看到系統或防毒軟體的安全警告，請先停下，不要執行、還原隔離、加入允許清單或關閉防護。工作電腦受管理時先詢問 IT。 先閱讀 [安裝程式](install.ps1)；確認來源後再開啟 PowerShell：
 
 ```powershell
 irm https://raw.githubusercontent.com/KLWSharpe/tietie/main/install.ps1 | iex
@@ -90,7 +92,7 @@ Windows 的快捷鍵請看 [Windows 安裝教學](docs/Windows安裝教學.md#�
 
 - 記錄存在你自己的電腦：Mac 在 `~/Library/Application Support/Tietie/`，Windows 在 `%APPDATA%\Tietie\`，只有你自己的帳號讀得到。
 - 貼貼只會連到 GitHub 查有沒有新版本，不收集任何資料。
-- 記錄沒有另外加密。能打開你電腦的人就看得到，電腦會借人或多人共用時，建議在設定裡關掉「記錄密碼管理器複製的帳號密碼」。
+- 記錄沒有另外加密。能打開你電腦的人就看得到，即使只有自己使用，建議保留「不記錄密碼管理器複製的內容」。剪貼簿歷史留在本機，但沒有另外加密，不適合存密碼、驗證碼或金鑰；排除密碼管理器並不保證其他來源的敏感文字、圖片都不會被記錄。
 - 預設最多保留 1000 筆、圖片最多佔用 2 GB，超過會自動刪掉最舊的，釘選的不會被刪。可以在設定裡調整。
 
 ## 移除
